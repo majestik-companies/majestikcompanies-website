@@ -40,7 +40,8 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
   $$('.rv, .mask, .split').forEach(el => io.observe(el));
-  requestAnimationFrame(() => $$('.cine .split').forEach(el => el.classList.add('in')));
+  // The hero is always on screen at load, so reveal it without waiting for the observer.
+  requestAnimationFrame(() => $$('.cine .split, .cine .rv').forEach(el => el.classList.add('in')));
 
   /* ---- Navigation ---- */
   const nav = $('.nav');
