@@ -2,7 +2,7 @@
 
 Website of Majestik Companies LLC: architecture & interiors, technology and marketing, plus the pages for the Haven for 2 app (overview, privacy policy, support).
 
-Plain HTML and CSS. No build step, no dependencies, no cookies, no analytics and no third-party requests.
+Plain HTML, CSS and a small vanilla JavaScript file. No build step, no dependencies, no cookies, no analytics and no third-party requests.
 
 ## Preview locally
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,30 +7,40 @@
   <meta name="description" content="Majestik Companies LLC designs and builds its own mobile apps, starting with Haven for 2 for iPhone.">
   <link rel="canonical" href="https://majestikcompanies.com/technology/">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#080808">
+  <script>document.documentElement.classList.replace('no-js','js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce');</script>
   <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/" aria-label="Majestik Companies, home">
-        <span class="brand-name">Majestik</span>
-        <span class="brand-sub">Companies</span>
-      </a>
-      <nav aria-label="Main">
-        <ul class="nav">
-          <li><a href="/architecture/">Architecture &amp; Interiors</a></li>
-          <li><a href="/technology/" aria-current="page">Technology</a></li>
-          <li><a href="/marketing/">Marketing</a></li>
-          <li><a href="/#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header class="nav">
+    <a class="logo" href="/" aria-label="Majestik Companies, home"><b>MAJESTIK</b><span>Companies</span></a>
+    <nav aria-label="Main">
+      <div class="nav-links">
+        <a href="/#expertise">Expertise</a>
+        <a href="/#work">Work</a>
+        <a href="/#process">Process</a>
+        <a href="/#vision">Vision</a>
+      </div>
+    </nav>
+    <a class="pill magnetic" href="/#contact">Start a conversation</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
   </header>
+  <div class="menu" id="menu" aria-label="Site menu">
+    <ol>
+      <li><a href="/architecture/">Architecture &amp; Interiors</a></li>
+      <li><a href="/technology/" aria-current="page">Technology</a></li>
+      <li><a href="/marketing/">Marketing</a></li>
+      <li><a href="/haven-for-2/">Haven for 2</a></li>
+      <li><a href="/#work">Selected work</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ol>
+    <div class="menu-foot"><a href="mailto:manager@majestikcompanies.com">manager@majestikcompanies.com</a><span>Majestik Companies LLC</span></div>
+  </div>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero page-hero">
       <div class="wrap">
         <p class="eyebrow">Practice 02</p>
         <h1>Technology</h1>
@@ -73,40 +83,42 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <h2>Majestik Companies LLC</h2>
-          <p>Architecture &amp; interiors, technology and marketing.</p>
-          <p><a href="mailto:manager@majestikcompanies.com">manager@majestikcompanies.com</a></p>
-        </div>
-        <div>
-          <h2>Company</h2>
-          <ul>
-            <li><a href="/architecture/">Architecture &amp; Interiors</a></li>
-            <li><a href="/technology/">Technology</a></li>
-            <li><a href="/marketing/">Marketing</a></li>
-            <li><a href="/#contact">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Haven for 2</h2>
-          <ul>
-            <li><a href="/haven-for-2/">Overview</a></li>
-            <li><a href="/haven-for-2/privacy/">Privacy Policy</a></li>
-            <li><a href="/haven-for-2/support/">Support</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2>Legal</h2>
-          <ul>
-            <li><a href="/privacy/">Website privacy</a></li>
-          </ul>
-        </div>
+  <footer class="foot">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="/" aria-label="Majestik Companies, home"><b>MAJESTIK</b><span>Companies</span></a>
+        <p>Majestik Companies LLC<br>United States</p>
+        <p><a href="mailto:manager@majestikcompanies.com">manager@majestikcompanies.com</a></p>
       </div>
-      <p class="legal-line">© 2026 Majestik Companies LLC. All rights reserved.</p>
+      <div>
+        <h2>Disciplines</h2>
+        <ul>
+          <li><a href="/architecture/">Architecture &amp; Interiors</a></li>
+          <li><a href="/technology/">Technology</a></li>
+          <li><a href="/marketing/">Marketing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Haven for 2</h2>
+        <ul>
+          <li><a href="/haven-for-2/">Overview</a></li>
+          <li><a href="/haven-for-2/privacy/">Privacy Policy</a></li>
+          <li><a href="/haven-for-2/support/">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/#work">Selected work</a></li>
+          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/privacy/">Website privacy</a></li>
+        </ul>
+      </div>
     </div>
+    <div class="foot-word" aria-hidden="true">MAJESTIK</div>
+    <div class="foot-legal"><span>© 2026 Majestik Companies LLC. All rights reserved.</span><span>Architecture · Technology · Marketing</span></div>
   </footer>
+
+  <script src="/assets/js/site.js"></script>
 </body>
 </html>
