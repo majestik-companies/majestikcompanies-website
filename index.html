@@ -15,6 +15,7 @@
   <meta property="og:url" content="https://majestikcompanies.com/">
   <script>document.documentElement.classList.replace('no-js','js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduce');</script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/scenes.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +47,8 @@
 
   <main id="main">
 
-    <!-- A · Cinematic introduction -->
+    <!-- A · Cinematic introduction. While it is pinned, the picture closes into a framed plate. -->
+    <div class="hero-scene" data-scene>
     <section class="cine" aria-labelledby="hero-title">
       <div class="cine-art" aria-hidden="true">
         <img class="cine-photo" src="/assets/img/work/boca-pool-dusk.jpg" alt="" width="1536" height="1024" fetchpriority="high">
@@ -107,7 +109,9 @@
         </div>
       </div>
       <span class="vert" aria-hidden="true">Majestik Companies LLC · United States</span>
+      <p class="hero-cap" aria-hidden="true"><span>Private Residence · Boca Raton, FL</span><b>Designed and developed by our founder.</b></p>
     </section>
+    </div>
 
     <!-- B · Philosophy -->
     <section class="band carbon" id="philosophy" aria-labelledby="philo-title">
@@ -120,6 +124,48 @@
             <div class="rv" style="--d:.1s"><b>Precision</b><p>Proportion, light and detail, resolved before anything is built or shipped.</p></div>
             <div class="rv" style="--d:.2s"><b>Honesty</b><p>We show only what is real, and describe only what we actually do.</p></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B2 · Tour of a finished home: the picture opens to full screen, then four rooms follow. Never show a client's name or street address. -->
+    <section class="tour" data-scene data-steps="4" data-start="0.14" aria-labelledby="tour-title">
+      <div class="tour-stick">
+        <div class="tour-intro">
+          <span class="label plain">Private Residence · Boca Raton, FL</span>
+          <h2 id="tour-title" class="grad">Walk through<br>a finished home.</h2>
+          <p>Designed and developed by our founder, from the first plan to the finished house.</p>
+        </div>
+        <div class="tour-frame">
+          <figure class="tour-slide" data-item="0">
+            <img src="/assets/img/work/boca-front.jpg" alt="Front of a white single-story home with a dark tile roof, palm trees and a paver driveway." width="1400" height="1050" loading="lazy">
+            <figcaption><span class="n">01</span><b>Arrival</b><span>White walls, a dark tile roof and a paver drive between palms and gardens.</span></figcaption>
+          </figure>
+          <figure class="tour-slide" data-item="1">
+            <img src="/assets/img/work/boca-living.jpg" alt="Double-height living room with a clerestory window and glass doors to a screened pool." width="1536" height="1024" loading="lazy">
+            <figcaption><span class="n">02</span><b>Living</b><span>A double-height room with a clerestory window and glass doors to the pool and the green beyond.</span></figcaption>
+          </figure>
+          <figure class="tour-slide" data-item="2">
+            <img src="/assets/img/work/boca-kitchen.jpg" alt="Open kitchen with light wood upper cabinets, white stone counters and a long island." width="1536" height="1024" loading="lazy">
+            <figcaption><span class="n">03</span><b>Kitchen</b><span>Warm wood, white stone and a long island, open to the living areas.</span></figcaption>
+          </figure>
+          <figure class="tour-slide" data-item="3">
+            <img src="/assets/img/work/boca-pool-dusk.jpg" alt="Screened pool terrace at dusk, with wall lights and floor-to-ceiling glass doors." width="1536" height="1024" loading="lazy">
+            <figcaption><span class="n">04</span><b>Evening</b><span>The screened pool terrace at dusk, the house lit from within.</span></figcaption>
+          </figure>
+        </div>
+        <div class="tour-bar" aria-hidden="true"><i data-item="0"></i><i data-item="1"></i><i data-item="2"></i><i data-item="3"></i></div>
+      </div>
+    </section>
+
+    <!-- B3 · Three words, one per discipline -->
+    <section class="words" data-scene data-steps="3" aria-labelledby="words-title">
+      <div class="words-stick">
+        <p class="words-k"><span class="label plain" id="words-title">One standard, three practices</span></p>
+        <div class="words-list">
+          <div class="word" data-item="0"><b class="grad">Design.</b><span>Homes and interiors to live in.</span><small>Architecture &amp; Interiors</small></div>
+          <div class="word" data-item="1"><b class="grad">Build.</b><span>Software for everyday life and work.</span><small>Technology</small></div>
+          <div class="word" data-item="2"><b class="grad">Tell.</b><span>Stories people remember.</span><small>Marketing</small></div>
         </div>
       </div>
     </section>
@@ -162,10 +208,10 @@
           <div class="xp-panel" id="xp-2" role="region" aria-labelledby="xp-b2"><div>
             <div class="xp-in">
               <div>
-                <p class="lead">We design and build our own native mobile apps: focused, calm and private by design.</p>
+                <p class="lead">We design and build software of our own: focused, calm and private by design.</p>
                 <ul>
                   <li>Haven for 2, a private shared home for two people on iPhone</li>
-                  <li>Native iPhone apps, designed and built in house</li>
+                  <li>Team Work, for managing construction projects from the office and the job site (in development)</li>
                   <li>No advertising, and no selling of personal data</li>
                 </ul>
                 <a class="more" href="/technology/">Technology <span aria-hidden="true">→</span></a>
@@ -181,12 +227,12 @@
           <div class="xp-panel" id="xp-3" role="region" aria-labelledby="xp-b3"><div>
             <div class="xp-in">
               <div>
-                <p class="lead">Strategy, content and campaigns for brands that want to look and sound their best, from the first plan to the finished piece.</p>
+                <p class="lead">We are not a marketing agency. We build custom AI marketing teams, so your company has a marketing team of its own.</p>
                 <ul>
-                  <li>Brand and campaign strategy</li>
-                  <li>Video and photo content for social media and the web</li>
-                  <li>Social media plans, production and publishing</li>
-                  <li>Regular reviews of what works and what to change</li>
+                  <li>Research into what works for businesses like yours</li>
+                  <li>Content plans and scripts in your brand's voice</li>
+                  <li>Video ads, reels and imagery</li>
+                  <li>Daily and weekly performance reports</li>
                 </ul>
                 <a class="more" href="/marketing/">Marketing <span aria-hidden="true">→</span></a>
               </div>
@@ -348,5 +394,6 @@
   </footer>
 
   <script src="/assets/js/site.js"></script>
+  <script src="/assets/js/scenes.js"></script>
 </body>
 </html>

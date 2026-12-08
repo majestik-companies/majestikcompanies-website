@@ -152,7 +152,7 @@
   const steps = $$('.proc-steps li');
   const nums = $$('.proc-num span');
   const meter = $('.proc-meter i');
-  const phone = $('.phone');
+  const phone = $('.vision .phone');
   let ticking = false;
 
   const onScroll = () => {

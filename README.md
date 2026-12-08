@@ -18,6 +18,8 @@ Then open http://127.0.0.1:8765/.
 - `architecture/`, `technology/`, `marketing/` — one page per practice
 - `haven-for-2/` — app page, `privacy/` and `support/`
 - `privacy/` — website privacy notice
-- `assets/` — stylesheet and images
+- `assets/` — stylesheets, scripts and images
+  - `css/site.css` and `js/site.js` — design system, navigation and reveals used on every page
+  - `css/scenes.css` and `js/scenes.js` — pinned, scroll-driven scenes (home tour, Haven phone, Team Work, AI team). A scene is a tall `[data-scene]` section with a sticky stage; the script gives it `--p` (0 to 1) and, with `data-steps`, marks each `[data-item]` as `on` or `past`. Every scene also has a plain layout for reduced motion.
 
 Every page repeats the same header and footer; change them in all pages together.
