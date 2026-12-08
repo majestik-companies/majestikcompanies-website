@@ -10,6 +10,15 @@
 
   if (!root.classList.contains('reduce') && scenes.length) {
     const items = new Map(scenes.map(s => [s, [...s.querySelectorAll('[data-item]')]]));
+    // A scene with data-track moves its [class$="-track"] sideways: --dist is how far it has to go.
+    const measure = () => scenes.filter(s => s.hasAttribute('data-track')).forEach(s => {
+      const t = s.querySelector('[class$="-track"]');
+      const last = t && t.lastElementChild;
+      if (!last) return;
+      // The track's own transform moves both boxes equally, so their difference is stable.
+      const end = last.getBoundingClientRect().right - t.getBoundingClientRect().left + parseFloat(getComputedStyle(t).paddingRight);
+      s.style.setProperty('--dist', `${Math.max(0, Math.ceil(end - t.clientWidth))}px`);
+    });
     let ticking = false;
 
     const update = () => {
@@ -41,8 +50,9 @@
 
     const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     addEventListener('scroll', req, { passive: true });
-    addEventListener('resize', req);
-    addEventListener('load', req);
+    addEventListener('resize', () => { measure(); req(); });
+    addEventListener('load', () => { measure(); req(); });
+    measure();
     update();
   }
 }

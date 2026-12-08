@@ -245,3 +245,29 @@
   .js:not(.reduce) .tour-intro h2 { font-size: 40px; }
   .js:not(.reduce) .tour-frame { clip-path: inset(calc((1 - var(--open)) * 36%) calc((1 - var(--open)) * 10%) calc((1 - var(--open)) * 8%) round calc((1 - var(--open)) * 28px)); }
 }
+
+/* ---------- Haven for 2 · real screens, moving sideways ---------- */
+.shots { padding: clamp(80px, 13vh, 160px) 0; border-bottom: 1px solid var(--line); overflow: clip; }
+.shots-head { max-width: 1240px; margin: 0 auto 40px; padding: 0 var(--gutter); }
+.shots-head h2 { font-size: clamp(40px, 7vw, 112px); letter-spacing: -0.05em; margin: 16px 0 18px; }
+.shots-head p { color: var(--ivory-2); max-width: 34em; margin: 0; }
+.shots-track { display: flex; gap: clamp(20px, 3vw, 48px); padding: 0 var(--gutter) 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.shots-track::-webkit-scrollbar { display: none; }
+.shot { flex: none; width: clamp(200px, 62vw, 280px); margin: 0; scroll-snap-align: center; }
+.shot-phone {
+  aspect-ratio: 9 / 19.5; border-radius: 42px; padding: 8px; background: linear-gradient(145deg, #2c2c2c, #0d0d0d 40%, #1d1d1d);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.shot-phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 34px; }
+.shot figcaption { padding-top: 18px; color: var(--ivory-2); font-size: 15px; }
+.shot figcaption b { display: block; color: var(--ivory); font-weight: 500; font-size: 18px; margin-bottom: 2px; }
+
+@media (min-width: 900px) {
+  .js:not(.reduce) .shots { height: calc(100vh + var(--dist, 1600px) * 1.5); padding: 0; }
+  .js:not(.reduce) .shots-stick { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: var(--nav-h); overflow: hidden; }
+  .js:not(.reduce) .shots-head { margin-bottom: 4svh; width: 100%; }
+  .js:not(.reduce) .shots-head h2 { font-size: clamp(40px, 5vw, 80px); }
+  .js:not(.reduce) .shots-track { overflow: visible; scroll-snap-type: none; translate: calc(var(--p, 0) * var(--dist, 0px) * -1) 0; will-change: translate; }
+  .js:not(.reduce) .shot { width: min(270px, calc(56svh * 9 / 19.5)); }
+  .js:not(.reduce) .shot:nth-child(even) { margin-top: 5svh; }
+}
