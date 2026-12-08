@@ -454,3 +454,25 @@ details > p { padding: 0 0 22px; margin: 0; }
 .reduce .drift { animation: none; }
 .reduce .cine-photo { opacity: 1 !important; animation: none !important; transform: none; }
 .reduce .cine-art svg.draw { opacity: 0.32; animation: none !important; }
+
+/* ---- Client reels: vertical videos that play muted while in view ---- */
+.reels { display: grid; gap: 20px; grid-auto-flow: column; grid-auto-columns: min(76vw, 340px); overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 8px; scrollbar-width: none; }
+.reels::-webkit-scrollbar { display: none; }
+.reel { margin: 0; scroll-snap-align: center; }
+.reel-frame { position: relative; aspect-ratio: 9 / 16; border-radius: 26px; overflow: hidden; background: var(--obsidian); border: 1px solid var(--line); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8); transform: translateZ(0); }
+.reel-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.reel figcaption { margin-top: 18px; font-size: 19px; letter-spacing: -0.02em; color: var(--ivory); }
+.reel figcaption span { display: block; margin-bottom: 6px; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--champagne); }
+.reel-sound { position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(242, 240, 236, 0.25); background: rgba(8, 8, 8, 0.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ivory); display: grid; place-items: center; cursor: pointer; transition: background 0.3s, border-color 0.3s; }
+.reel-sound:hover { border-color: var(--champagne); }
+.reel-sound svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.reel-sound .spk { fill: currentColor; stroke: none; }
+.reel-sound .wave { display: none; }
+.reel-sound[aria-pressed="true"] { background: var(--ivory); color: var(--obsidian); }
+.reel-sound[aria-pressed="true"] .wave { display: block; }
+.reel-sound[aria-pressed="true"] .x { display: none; }
+.reels-note { margin-top: 36px; font-size: 13px; color: var(--ivory-3); max-width: 640px; }
+@media (min-width: 900px) {
+  .reels { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 0; gap: clamp(20px, 3vw, 44px); align-items: end; }
+  .reel:first-child .reel-frame { border-color: rgba(180, 161, 138, 0.35); }
+}

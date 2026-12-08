@@ -211,3 +211,39 @@
   addEventListener('load', () => { sizeWork(); req(); });
   sizeWork(); onScroll();
 }
+
+/* ---- Client reels: play muted while at least half in view; one sound at a time ----
+   Without JS, or with reduced motion, the videos keep their native controls and never autoplay. */
+{
+  const reduce = document.documentElement.classList.contains('reduce');
+  const videos = [...document.querySelectorAll('[data-reels] video')];
+  if (!reduce && videos.length && 'IntersectionObserver' in window) {
+    const btnOf = v => v.parentElement.querySelector('.reel-sound');
+    const sync = v => {
+      const b = btnOf(v);
+      b.setAttribute('aria-pressed', String(!v.muted));
+      b.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+    };
+    const play = v => v.play().catch(() => { v.muted = true; sync(v); v.play().catch(() => {}); });
+
+    videos.forEach(v => {
+      v.removeAttribute('controls');
+      v.muted = true;
+      const b = btnOf(v);
+      b.hidden = false;
+      b.addEventListener('click', () => {
+        const on = v.muted;
+        videos.forEach(o => { if (o !== v && !o.muted) { o.muted = true; sync(o); } });
+        v.muted = !on;
+        sync(v);
+        if (v.paused) play(v);
+      });
+    });
+
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.intersectionRatio >= 0.5) play(e.target);
+      else { e.target.pause(); }
+    }), { threshold: [0, 0.5] });
+    videos.forEach(v => io.observe(v));
+  }
+}
