@@ -205,3 +205,78 @@
     videos.forEach(v => io.observe(v));
   }
 }
+
+/* ---- Featured case: film button, shot tiles and the Marketing background sequence ---- */
+{
+  const reduce = document.documentElement.classList.contains('reduce');
+  const canWatch = 'IntersectionObserver' in window;
+
+  // The film starts with sound from one large button; native controls take over once it plays.
+  document.querySelectorAll('.film').forEach(f => {
+    const v = f.querySelector('video'), b = f.querySelector('.film-play');
+    if (!v || !b) return;
+    v.controls = false;
+    b.hidden = false;
+    b.addEventListener('click', () => {
+      b.hidden = true;
+      v.controls = true;
+      v.muted = false;
+      v.play().catch(() => {});
+      v.focus();
+    });
+    v.addEventListener('ended', () => { v.controls = false; b.hidden = false; });
+  });
+
+  // Each keyframe comes alive as its six-second shot while in view.
+  const tiles = [...document.querySelectorAll('.clip')];
+  if (!reduce && canWatch && tiles.length) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      const li = e.target.closest('.clip'), v = li.querySelector('video');
+      if (e.intersectionRatio >= 0.6) {
+        if (!v.getAttribute('src')) {
+          v.addEventListener('playing', () => li.classList.add('on'), { once: true });
+          li.timer = setTimeout(() => { v.src = v.dataset.src; v.play().catch(() => {}); }, 700);
+        } else v.play().catch(() => {});
+      } else {
+        clearTimeout(li.timer);
+        v.pause();
+      }
+    }), { threshold: [0, 0.6] });
+    tiles.forEach(li => io.observe(li.querySelector('.clip-media')));
+  }
+
+  // Marketing: the ten shots play in order behind the featured case, cross-fading between two players.
+  const box = document.querySelector('[data-seq]');
+  if (box && !reduce && canWatch) {
+    const list = box.dataset.seq.split(',');
+    const make = () => {
+      const v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+      box.appendChild(v);
+      return v;
+    };
+    const vids = [make(), make()];
+    let cur = 0, idx = 0, started = false, visible = false;
+    const show = () => { vids[cur].classList.add('on'); vids[1 - cur].classList.remove('on'); };
+    const queue = () => { vids[1 - cur].src = list[(idx + 1) % list.length]; };
+    vids.forEach(v => v.addEventListener('ended', () => {
+      if (v !== vids[cur]) return;
+      idx = (idx + 1) % list.length;
+      cur = 1 - cur;
+      if (visible) vids[cur].play().catch(() => {});
+      show();
+      setTimeout(queue, 900);
+    }));
+    new IntersectionObserver(entries => entries.forEach(e => {
+      visible = e.isIntersecting;
+      if (visible && !started) {
+        started = true;
+        vids[cur].src = list[0];
+        vids[cur].addEventListener('playing', show, { once: true });
+        queue();
+      }
+      if (visible) vids[cur].play().catch(() => {});
+      else vids[cur].pause();
+    }), { threshold: 0.2 }).observe(box);
+  }
+}

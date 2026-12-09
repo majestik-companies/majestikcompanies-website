@@ -26,4 +26,6 @@ Every page repeats the same header and footer; change them in all pages together
 
 ## Work shown on the site
 
+Featured case: `marketing/saint-roofing/` (the Saint Roofing film "Under the Same Roof"), linked from the top of the Marketing page. Its files live in `assets/video/saint-roofing/under-the-same-roof/`: the film in 16:9 and 9:16, posters, and the ten keyframes (`stills/`) with their six-second shots (`shots/`, muted). The same shots play in order behind the featured block on Marketing.
+
 The home page has no work gallery: each practice page shows its own work (Architecture, Technology, Marketing). Label AI-generated pieces as such, and never show a client's name or street address without permission.
