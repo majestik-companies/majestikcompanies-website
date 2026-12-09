@@ -24,6 +24,6 @@ Then open http://127.0.0.1:8765/.
 
 Every page repeats the same header and footer; change them in all pages together.
 
-## Selected work (home page)
+## Work shown on the site
 
-`index.html` → `#work` is a filterable gallery. To add a piece, copy one `<li class="wk">` and set `data-cat` (architecture, technology or marketing), `data-kind`, `data-title`, `data-text`, `data-link-label`, the link and the image; add `data-video` for a video. Update the counts on the filter buttons. Label AI-generated pieces as such, and never show a client's name or street address without permission.
+The home page has no work gallery: each practice page shows its own work (Architecture, Technology, Marketing). Label AI-generated pieces as such, and never show a client's name or street address without permission.
