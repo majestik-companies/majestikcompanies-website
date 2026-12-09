@@ -1,6 +1,6 @@
 # majestikcompanies.com
 
-Website of Majestik Companies LLC: architecture & interiors, technology and marketing, plus the pages for the Haven for 2 app (overview, privacy policy, support).
+Website of Majestik Companies LLC: architecture & interiors, technology and marketing, plus the Haven for 2 privacy policy and support pages (the app itself is presented on the Technology page).
 
 Plain HTML, CSS and a small vanilla JavaScript file. No build step, no dependencies, no cookies, no analytics and no third-party requests.
 
@@ -16,10 +16,14 @@ Then open http://127.0.0.1:8765/.
 
 - `index.html` — home
 - `architecture/`, `technology/`, `marketing/` — one page per practice
-- `haven-for-2/` — app page, `privacy/` and `support/`
+- `haven-for-2/` — redirects to `/technology/#haven`; `privacy/` and `support/` are the App Store URLs
 - `privacy/` — website privacy notice
 - `assets/` — stylesheets, scripts, images and client videos (`assets/video/`, H.264 720x1280 with a poster JPEG each)
   - `css/site.css` and `js/site.js` — design system, navigation and reveals used on every page
   - `css/scenes.css` and `js/scenes.js` — pinned, scroll-driven scenes (home tour, Haven phone, Team Work, AI team). A scene is a tall `[data-scene]` section with a sticky stage; the script gives it `--p` (0 to 1) and, with `data-steps`, marks each `[data-item]` as `on` or `past`. Every scene also has a plain layout for reduced motion.
 
 Every page repeats the same header and footer; change them in all pages together.
+
+## Selected work (home page)
+
+`index.html` → `#work` is a filterable gallery. To add a piece, copy one `<li class="wk">` and set `data-cat` (architecture, technology or marketing), `data-kind`, `data-title`, `data-text`, `data-link-label`, the link and the image; add `data-video` for a video. Update the counts on the filter buttons. Label AI-generated pieces as such, and never show a client's name or street address without permission.

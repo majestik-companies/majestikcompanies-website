@@ -247,3 +247,78 @@
     videos.forEach(v => io.observe(v));
   }
 }
+
+/* ---- Selected work: filters and a viewer. Without JS the cards are plain links. ---- */
+{
+  const grid = document.querySelector('.wk-grid');
+  const dlg = document.querySelector('.lb');
+  if (grid && dlg && typeof dlg.showModal === 'function') {
+    const cards = [...grid.querySelectorAll('.wk')];
+    const buttons = [...document.querySelectorAll('.wk-filters button')];
+    const media = dlg.querySelector('.lb-media');
+    const cap = dlg.querySelector('figcaption');
+    const count = dlg.querySelector('.lb-count');
+    let list = cards, at = 0, opener = null;
+
+    buttons.forEach(b => b.addEventListener('click', () => {
+      const f = b.dataset.filter;
+      buttons.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+      let i = 0;
+      cards.forEach(c => {
+        const on = f === 'all' || c.dataset.cat === f;
+        c.hidden = !on;
+        c.classList.remove('show');
+        if (on) { void c.offsetWidth; c.style.setProperty('--d', `${Math.min(i++, 10) * 0.05}s`); c.classList.add('show'); }
+      });
+    }));
+
+    const show = i => {
+      at = (i + list.length) % list.length;
+      const c = list[at];
+      const img = c.querySelector('img');
+      media.replaceChildren();
+      if (c.dataset.video) {
+        const v = document.createElement('video');
+        Object.assign(v, { src: c.dataset.video, poster: img.getAttribute('src'), controls: true, playsInline: true, autoplay: true });
+        v.setAttribute('aria-label', c.dataset.title);
+        media.append(v);
+      } else {
+        const big = img.cloneNode();
+        big.removeAttribute('loading');
+        media.append(big);
+      }
+      cap.querySelector('.k').textContent = c.dataset.kind;
+      cap.querySelector('b').textContent = c.dataset.title;
+      cap.querySelector('p').textContent = c.dataset.text;
+      const link = cap.querySelector('.lb-link');
+      link.href = c.querySelector('a').getAttribute('href');
+      link.textContent = `${c.dataset.linkLabel} →`;
+      count.textContent = `${at + 1} / ${list.length}`;
+    };
+
+    cards.forEach(c => c.querySelector('a').addEventListener('click', e => {
+      e.preventDefault();
+      list = cards.filter(o => !o.hidden);
+      opener = e.currentTarget;
+      show(list.indexOf(c));
+      dlg.showModal();
+    }));
+    dlg.querySelector('.lb-prev').addEventListener('click', () => show(at - 1));
+    dlg.querySelector('.lb-next').addEventListener('click', () => show(at + 1));
+    dlg.querySelector('.lb-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+    });
+    // Click on the dark area closes; swipe sideways on touch screens moves between pieces.
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.classList.contains('lb-in')) dlg.close(); });
+    let x0 = null;
+    media.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    media.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
+    });
+    dlg.addEventListener('close', () => { media.replaceChildren(); opener?.focus(); });
+  }
+}
