@@ -211,6 +211,22 @@
   const reduce = document.documentElement.classList.contains('reduce');
   const canWatch = 'IntersectionObserver' in window;
 
+  // "How it works" films carry a 9:16 cut for phones; pick it before anything loads.
+  const tall = matchMedia('(max-width: 699px), (orientation: portrait) and (max-width: 1024px)');
+  const pickCut = () => document.querySelectorAll('[data-film] video[data-portrait-src]').forEach(v => {
+    if (!v.paused) return;
+    const f = v.closest('.film'), p = tall.matches;
+    if (!v.dataset.landSrc) { v.dataset.landSrc = v.getAttribute('src'); v.dataset.landPoster = v.getAttribute('poster'); }
+    const src = p ? v.dataset.portraitSrc : v.dataset.landSrc;
+    if (v.getAttribute('src') === src) return;
+    v.poster = p ? v.dataset.portraitPoster : v.dataset.landPoster;
+    v.src = src;
+    v.width = p ? 1080 : 1920; v.height = p ? 1920 : 1080;
+    f.classList.toggle('is-portrait', p);
+  });
+  pickCut();
+  tall.addEventListener('change', pickCut);
+
   // The film starts with sound from one large button; native controls take over once it plays.
   document.querySelectorAll('.film').forEach(f => {
     const v = f.querySelector('video'), b = f.querySelector('.film-play');
