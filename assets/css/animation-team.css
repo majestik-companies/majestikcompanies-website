@@ -1,0 +1,52 @@
+/* 2D Animation Team sales page. Uses the tokens of site.css. */
+.at-top { position: absolute; inset: 0 0 auto 0; z-index: 5; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter); }
+.at-top .logo img { height: 34px; width: auto; }
+.at-top span { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--champagne); }
+.at-hero { padding: calc(var(--nav-h) + clamp(32px, 7vh, 80px)) var(--gutter) clamp(56px, 9vh, 110px); border-bottom: 1px solid var(--line); }
+.at-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.at-hero h1 { font-size: clamp(44px, 6.4vw, 104px); line-height: 0.96; letter-spacing: -0.05em; margin: 18px 0 26px; }
+.at-hero h1 em { font-style: normal; color: var(--champagne); }
+.at-lede { font-size: clamp(18px, 1.6vw, 22px); color: var(--ivory-2); max-width: 34em; }
+.at-phone { justify-self: center; width: min(100%, 360px); aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; border: 1px solid rgba(242, 240, 236, 0.22); background: var(--carbon); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6); }
+.at-phone video, .at-wide video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.at-offer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; margin-top: 34px; }
+.at-price { font-size: clamp(44px, 5vw, 72px); font-weight: 300; letter-spacing: -0.04em; line-height: 1; }
+.at-was { font-size: 20px; color: var(--ivory-3); text-decoration: line-through; }
+.at-until { flex-basis: 100%; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--champagne); }
+.at-note { font-size: 14px; color: var(--ivory-3); margin-top: 18px; }
+.at-two { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.at-story p { font-size: clamp(18px, 1.5vw, 21px); color: var(--ivory-2); max-width: 36em; }
+.at-story p strong { color: var(--ivory); font-weight: 500; }
+.at-team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 40px; counter-reset: a; }
+.at-team li { counter-increment: a; display: grid; grid-template-columns: 34px 1fr; gap: 4px 10px; padding: 18px 0; border-top: 1px solid var(--line); }
+.at-team li::before { content: counter(a, decimal-leading-zero); font-size: 11px; letter-spacing: 0.2em; color: var(--champagne); padding-top: 6px; }
+.at-team b { font-weight: 500; }
+.at-team span { grid-column: 2; color: var(--ivory-2); font-size: 15px; }
+.at-wide { aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; border: 1px solid rgba(242, 240, 236, 0.18); background: var(--carbon); }
+.at-steps { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 40px; counter-reset: s; }
+.at-steps li { counter-increment: s; border-top: 1px solid var(--line); padding-top: 18px; color: var(--ivory-2); }
+.at-steps li::before { content: "Paso " counter(s); display: block; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--champagne); margin-bottom: 10px; }
+.at-steps b { color: var(--ivory); font-weight: 500; }
+.at-list { margin: 0; padding-left: 1.1em; color: var(--ivory-2); }
+.at-list li { margin-bottom: 12px; }
+.at-list li::marker { color: var(--champagne); }
+.at-list b { color: var(--ivory); font-weight: 500; }
+.at-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.at-plan { border: 1px solid var(--line); border-radius: 22px; padding: clamp(28px, 3vw, 44px); background: var(--obsidian); display: flex; flex-direction: column; }
+.at-plan.main { border-color: var(--champagne); }
+.at-plan h3 { font-size: 26px; font-weight: 400; letter-spacing: -0.03em; margin: 14px 0 18px; }
+.at-plan ul { list-style: none; padding: 0; margin: 22px 0 30px; color: var(--ivory-2); font-size: 16px; flex: 1; }
+.at-plan li { padding: 10px 0; border-top: 1px solid var(--line); }
+.at-plan .btn { align-self: flex-start; }
+.at-faq { max-width: 860px; }
+.at-faq details { border-top: 1px solid var(--line); padding: 20px 0; }
+.at-faq details:last-child { border-bottom: 1px solid var(--line); }
+.at-faq summary { cursor: pointer; font-size: 19px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+.at-faq summary::after { content: "+"; color: var(--champagne); }
+.at-faq details[open] summary::after { content: "–"; }
+.at-faq p { color: var(--ivory-2); margin: 14px 0 0; max-width: 46em; }
+.at-pending { outline: 1px dashed #d98a3d; outline-offset: 3px; color: #e9b57a !important; }
+.at-legal { font-size: 13px; color: var(--ivory-3); max-width: 60em; }
+@media (max-width: 860px) { .at-hero .wrap, .at-two { grid-template-columns: 1fr; } .at-phone { width: min(78vw, 340px); } }
+.doc a.btn, .doc a.btn:hover { color: var(--obsidian); text-decoration: none; margin-top: 8px; }
+.doc .at-wide { margin-top: 8px; }
