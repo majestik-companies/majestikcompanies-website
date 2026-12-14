@@ -516,6 +516,8 @@ details > p { padding: 0 0 22px; margin: 0; }
 .how .film { margin-top: 0; }
 .film.is-portrait { aspect-ratio: 9 / 16; width: min(100%, 420px, calc((100svh - 120px) * 9 / 16)); margin-inline: auto; }
 .film-note { font-size: 12px; color: var(--ivory-3); margin-top: 14px; }
+.film-lang { font: inherit; color: var(--ivory); background: none; border: 0; border-bottom: 1px solid currentColor; padding: 0 0 1px; margin-left: 8px; cursor: pointer; }
+.film-lang:hover { color: var(--champagne); }
 .tw-brand { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 22px; }
 .tw-brand img { width: 44px; height: 44px; border-radius: 10px; }
 .tw-brand span { font-size: 15px; font-weight: 500; letter-spacing: 0.36em; text-transform: uppercase; color: var(--ivory); }

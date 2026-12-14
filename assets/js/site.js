@@ -227,6 +227,21 @@
   pickCut();
   tall.addEventListener('change', pickCut);
 
+  // A film with a second-language cut: the button under it swaps both cuts and its own label.
+  document.querySelectorAll('[data-film-lang]').forEach(b => b.addEventListener('click', () => {
+    const v = document.getElementById(b.dataset.filmLang), d = v.dataset;
+    if (!d.landSrc) { d.landSrc = v.getAttribute('src'); d.landPoster = v.getAttribute('poster'); }
+    v.pause();
+    [d.landSrc, d.altSrc] = [d.altSrc, d.landSrc]; [d.landPoster, d.altPoster] = [d.altPoster, d.landPoster];
+    [d.portraitSrc, d.altPortraitSrc] = [d.altPortraitSrc, d.portraitSrc]; [d.portraitPoster, d.altPortraitPoster] = [d.altPortraitPoster, d.portraitPoster];
+    [b.textContent, b.dataset.altLabel] = [b.dataset.altLabel, b.textContent];
+    b.lang = b.lang === 'es' ? 'en' : 'es';
+    v.removeAttribute('src');
+    pickCut();
+    const play = v.closest('.film').querySelector('.film-play');
+    if (play) { play.hidden = false; v.controls = false; }
+  }));
+
   // The film starts with sound from one large button; native controls take over once it plays.
   document.querySelectorAll('.film').forEach(f => {
     const v = f.querySelector('video'), b = f.querySelector('.film-play');
