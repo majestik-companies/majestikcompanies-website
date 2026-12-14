@@ -276,6 +276,24 @@
     tiles.forEach(li => io.observe(li.querySelector('.clip-media')));
   }
 
+  // Home, Marketing panel: the frames play silently while the open panel is in view.
+  const trio = document.querySelector('[data-trio]');
+  if (trio && !reduce && canWatch) {
+    const vids = [...trio.querySelectorAll('video')];
+    new IntersectionObserver(entries => {
+      const seen = entries[entries.length - 1].intersectionRatio >= 0.35;
+      vids.forEach(v => {
+        if (!seen) return v.pause();
+        if (!v.getAttribute('src')) {
+          v.addEventListener('playing', () => v.parentElement.classList.add('on'), { once: true });
+          v.muted = true;
+          v.src = v.dataset.src;
+        }
+        v.play().catch(() => {});
+      });
+    }, { threshold: [0, 0.35] }).observe(trio);
+  }
+
   // Marketing: the ten shots play in order behind the featured case, cross-fading between two players.
   const box = document.querySelector('[data-seq]');
   if (box && !reduce && canWatch) {

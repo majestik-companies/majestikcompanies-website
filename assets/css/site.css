@@ -249,6 +249,20 @@ body::after {
 .xp-media { position: relative; aspect-ratio: 4 / 3; background: var(--carbon); overflow: hidden; border: 1px solid var(--line); }
 .xp-media img { width: 100%; height: 100%; object-fit: cover; }
 .xp-media svg { width: 100%; height: 100%; }
+/* Marketing panel: three upright frames of real work, revealed one after another */
+.trio { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 1.4vw, 20px); container-type: size; }
+.trio-row { display: flex; gap: 3cqw; }
+.trio figure { margin: 0; width: 27cqw; opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 1.1s var(--ease); }
+.xp-btn[aria-expanded="true"] + .xp-panel .trio figure { opacity: 1; transform: none; }
+.xp-btn[aria-expanded="true"] + .xp-panel .trio figure:nth-child(1) { transition-delay: 0.3s; }
+.xp-btn[aria-expanded="true"] + .xp-panel .trio figure:nth-child(2) { transition-delay: 0.5s; }
+.xp-btn[aria-expanded="true"] + .xp-panel .trio figure:nth-child(3) { transition-delay: 0.7s; }
+.trio figure > span { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: #000; border: 1px solid var(--line); }
+.trio video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s var(--ease); }
+.trio .on video { opacity: 1; }
+.trio figure:nth-child(2) :is(img, video) { transform: scale(1.07); } /* hides the thin letterbox in the film's opening shot */
+.trio figcaption { margin-top: 10px; font-size: clamp(11px, 1vw, 13px); letter-spacing: 0.04em; color: var(--ivory-2); }
+.trio p { margin: 0; width: 87cqw; font-size: clamp(11px, 1vw, 13px); line-height: 1.4; color: var(--champagne); }
 .ph-tag {
   position: absolute; left: 14px; bottom: 14px; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase;
   color: var(--champagne); background: rgba(8, 8, 8, 0.7); padding: 6px 10px; border: 1px solid rgba(180, 161, 138, 0.4);
